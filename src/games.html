@@ -1,0 +1,1411 @@
+<!DOCTYPE html><html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><style rel="stylesheet" type="text/css">@charset "utf-8";
+
+:root { --game-bg: #070b12; --game-panel: #0d141e; --game-panel-2: #111b27; --game-border: rgba(255,255,255,.09); --game-muted: #94a3b8; --game-primary: #7c5cff; --game-cyan: #00d9ff; --game-green: #35e0a1; --game-danger: #ff647c; --game-shadow: 0 24px 70px rgba(0,0,0,.35); }
+
+body { background: radial-gradient(circle at 15% 0%, rgba(124,92,255,.13), transparent 30%),
+        radial-gradient(circle at 85% 10%, rgba(0,217,255,.08), transparent 28%),
+        var(--game-bg); }
+
+.games-page { padding-bottom: 80px; }
+
+.games-hero { margin-top: 28px; padding: 34px; border: 1px solid var(--game-border); border-radius: 26px; background: linear-gradient(
+          135deg,
+          rgba(124,92,255,.10),
+          rgba(0,217,255,.035)
+        ),
+        var(--game-panel); box-shadow: var(--game-shadow); }
+
+.games-hero h1 { margin: 8px 0px 12px; font-size: clamp(34px, 5vw, 58px); line-height: 1.04; }
+
+.games-hero p { max-width: 780px; color: rgb(174, 187, 208); line-height: 1.7; }
+
+.reward-balance { display: inline-flex; align-items: center; gap: 14px; margin-top: 20px; padding: 16px 20px; border: 1px solid rgba(53, 224, 161, 0.18); border-radius: 18px; background: rgba(53, 224, 161, 0.055); }
+
+.reward-balance small { display: block; color: var(--game-muted); font-size: 12px; margin-bottom: 3px; }
+
+.reward-balance strong { display: block; font-size: 30px; color: rgb(255, 255, 255); }
+
+.money-icon { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 15px; background: rgba(53, 224, 161, 0.12); font-size: 24px; }
+
+.games-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+
+.game-summary-grid { display: grid; grid-template-columns: repeat(3, minmax(0px, 1fr)); gap: 16px; margin-top: 20px; }
+
+.summary-card { padding: 22px; border: 1px solid var(--game-border); border-radius: 20px; background: var(--game-panel); }
+
+.summary-card .label { color: var(--game-muted); font-size: 13px; }
+
+.summary-card strong { display: block; margin-top: 8px; font-size: 25px; }
+
+.section-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 15px; margin-bottom: 16px; }
+
+.section-head h2 { margin: 5px 0px 0px; }
+
+.section-head p { margin: 5px 0px 0px; color: var(--game-muted); }
+
+.games-grid { display: grid; grid-template-columns: repeat(3, minmax(0px, 1fr)); gap: 18px; }
+
+.game-card { position: relative; overflow: hidden; min-height: 330px; padding: 24px; border: 1px solid var(--game-border); border-radius: 22px; background: linear-gradient(
+          145deg,
+          rgba(255,255,255,.025),
+          transparent
+        ),
+        var(--game-panel); box-shadow: rgba(0, 0, 0, 0.2) 0px 18px 45px; }
+
+.game-card::after { content: ""; position: absolute; width: 150px; height: 150px; right: -70px; top: -70px; border-radius: 50%; background: rgba(124, 92, 255, 0.08); pointer-events: none; }
+
+.game-icon { font-size: 42px; margin-bottom: 12px; }
+
+.game-card h3 { margin: 0px 0px 8px; font-size: 22px; }
+
+.game-card p { color: var(--game-muted); line-height: 1.6; }
+
+.reward-label { display: inline-flex; padding: 7px 10px; border-radius: 999px; background: rgba(53, 224, 161, 0.08); color: var(--game-green); font-size: 12px; font-weight: 700; margin: 8px 0px 15px; }
+
+.game-result { min-height: 22px; margin-top: 12px; color: rgb(185, 199, 217); font-size: 13px; }
+
+.ad-section { margin-top: 24px; }
+
+.ad-box { min-height: 130px; display: grid; place-items: center; padding: 20px; border: 1px dashed rgba(255, 255, 255, 0.13); border-radius: 20px; background: rgba(255, 255, 255, 0.02); text-align: center; color: var(--game-muted); }
+
+.ad-box strong { display: block; color: rgb(203, 213, 225); margin-bottom: 6px; }
+
+.withdraw-card { padding: 24px; border: 1px solid var(--game-border); border-radius: 22px; background: var(--game-panel); }
+
+.withdraw-grid { display: grid; grid-template-columns: repeat(3, minmax(0px, 1fr)); gap: 12px; margin-top: 18px; }
+
+.withdraw-grid input, .withdraw-grid select { width: 100%; box-sizing: border-box; padding: 13px 14px; border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.1); background: rgb(8, 13, 20); color: rgb(255, 255, 255); outline: none; }
+
+.withdraw-grid input:focus, .withdraw-grid select:focus { border-color: rgba(124, 92, 255, 0.7); }
+
+.withdraw-note { margin-top: 13px; color: var(--game-muted); font-size: 13px; line-height: 1.6; }
+
+.code-lab-modal { position: fixed; inset: 0px; z-index: 99999; display: none; background: rgba(0, 0, 0, 0.72); backdrop-filter: blur(8px); }
+
+.code-lab-modal.open { display: flex; align-items: center; justify-content: center; padding: 18px; }
+
+.code-lab-window { width: min(1250px, 100%); height: min(88vh, 850px); display: flex; flex-direction: column; overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 22px; background: rgb(9, 15, 23); box-shadow: rgba(0, 0, 0, 0.65) 0px 40px 120px; }
+
+.code-lab-header { display: flex; align-items: center; justify-content: space-between; gap: 15px; padding: 15px 18px; border-bottom: 1px solid rgba(255, 255, 255, 0.08); background: rgb(13, 20, 30); }
+
+.code-lab-title { display: flex; align-items: center; gap: 10px; font-weight: 800; }
+
+.code-lab-close { width: 38px; height: 38px; border: 0px; border-radius: 10px; background: rgba(255, 255, 255, 0.07); color: white; cursor: pointer; font-size: 20px; }
+
+.code-lab-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; border-bottom: 1px solid rgba(255, 255, 255, 0.07); background: rgb(10, 17, 25); }
+
+.code-lab-tabs, .code-lab-actions { display: flex; flex-wrap: wrap; gap: 7px; }
+
+.code-tab, .code-action { border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 9px; padding: 9px 12px; background: rgba(255, 255, 255, 0.035); color: rgb(174, 187, 208); cursor: pointer; }
+
+.code-tab.active { background: rgba(124, 92, 255, 0.18); border-color: rgba(124, 92, 255, 0.5); color: rgb(255, 255, 255); }
+
+.code-action.primary { background: var(--game-primary); border-color: transparent; color: rgb(255, 255, 255); font-weight: 700; }
+
+.code-lab-grid { flex: 1 1 0%; min-height: 0px; display: grid; grid-template-columns: 1fr 1fr; }
+
+.code-panel { min-width: 0px; min-height: 0px; display: flex; flex-direction: column; }
+
+.code-panel + .code-panel { border-left: 1px solid rgba(255, 255, 255, 0.07); }
+
+.code-panel-head { display: flex; align-items: center; justify-content: space-between; padding: 10px 13px; background: rgb(13, 20, 30); color: rgb(174, 187, 208); font-size: 13px; }
+
+#codeEditor { flex: 1 1 0%; width: 100%; min-height: 0px; box-sizing: border-box; resize: none; border: 0px; outline: none; padding: 18px; background: rgb(5, 10, 16); color: rgb(230, 237, 245); font-family: Consolas, Monaco, "Courier New", monospace; font-size: 14px; line-height: 1.6; tab-size: 2; }
+
+#codePreview { flex: 1 1 0%; width: 100%; min-height: 0px; border: 0px; background: white; }
+
+.code-help { padding: 8px 13px; color: rgb(113, 128, 150); font-size: 11px; background: rgb(8, 13, 20); border-top: 1px solid rgba(255, 255, 255, 0.05); }
+
+@media (max-width: 900px) {
+  .games-grid { grid-template-columns: 1fr 1fr; }
+  .game-summary-grid { grid-template-columns: 1fr 1fr; }
+  .withdraw-grid { grid-template-columns: 1fr; }
+  .code-lab-grid { grid-template-columns: 1fr; }
+  .code-panel + .code-panel { border-left: 0px; border-top: 1px solid rgba(255, 255, 255, 0.07); }
+}
+
+@media (max-width: 620px) {
+  .games-hero { padding: 24px; }
+  .games-grid, .game-summary-grid { grid-template-columns: 1fr; }
+  .code-lab-modal.open { padding: 0px; }
+  .code-lab-window { height: 100vh; border-radius: 0px; }
+  .code-lab-toolbar { align-items: flex-start; flex-direction: column; }
+}
+
+body.code-lab-open { overflow: hidden; }
+
+@media (max-width: 850px) {
+  .code-lab-window { height: 94vh; border-radius: 16px; }
+  .code-lab-grid { grid-template-columns: 1fr; grid-template-rows: 1fr 1fr; }
+  .code-panel + .code-panel { border-left: 0px; border-top: 1px solid rgba(255, 255, 255, 0.07); }
+  .code-lab-toolbar { align-items: flex-start; flex-direction: column; }
+}</style><style rel="stylesheet" type="text/css">@charset "utf-8";
+
+.ulm-site-ad { width: 100%; box-sizing: border-box; margin: 18px auto; display: block; }
+
+.ulm-ad-inner { width: min(1100px, 100% - 28px); min-height: 90px; margin: auto; border: 1px solid rgba(148, 163, 184, 0.14); border-radius: 14px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+
+.ulm-ad-inner > span { font: 12px / 1.4 Arial, sans-serif; color: rgb(148, 163, 184); }
+
+.ulm-site-ad-top { margin-top: 8px; }
+
+.ulm-site-ad-bottom { margin-bottom: 8px; }
+
+.ads-consent { position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 99999; background: rgb(17, 24, 39); color: rgb(255, 255, 255); border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 16px; padding: 16px; display: flex; justify-content: space-between; gap: 16px; align-items: center; box-shadow: rgba(0, 0, 0, 0.35) 0px 20px 60px; }
+
+.ads-consent p { margin: 6px 0px 0px; color: rgb(203, 213, 225); font-size: 13px; }
+
+.ads-consent-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+.ads-consent button { border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 9px; padding: 9px 12px; cursor: pointer; background: rgb(31, 41, 55); color: rgb(255, 255, 255); }
+
+.ads-consent .btn-primary { background: rgb(20, 184, 166); }
+
+@media (max-width: 700px) {
+  .ads-consent { flex-direction: column; align-items: stretch; }
+  .ads-consent-actions button { width: 100%; }
+}</style>
+  
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+
+  <meta name="description" content="ULM WorkHub Games. Complete eligible skill challenges, earn real monetary rewards from the verified platform reward pool and request withdrawals.">
+
+  <title>Games &amp; Rewards | ULM WorkHub</title>
+
+  <link rel="stylesheet" href="https://ulm-workhub.vercel.app/css/workhub.css">
+
+  
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="https://ulm-workhub.vercel.app/js/config.js"></script><script src="https://ulm-workhub.vercel.app/js/supabase-client.js"></script><script src="https://ulm-workhub.vercel.app/js/auth.js"></script></head>
+
+<body>
+
+  <!-- Existing site navigation.
+       The 3-dot menu / Code Lab entry can be handled by navbar.js. -->
+  <nav class="nav" data-site-nav="" data-ready="1"><a class="logo" href="https://ulm-workhub.vercel.app/index.html">ULM<span>WORK</span>HUB</a>
+      <div class="desktop-nav"><a class="" href="https://ulm-workhub.vercel.app/index.html">⌂ Home</a><a class="" href="https://ulm-workhub.vercel.app/jobs.html">💼 Jobs</a><a class="" href="https://ulm-workhub.vercel.app/earn-hub.html">💰 Earn</a><a class="" href="https://ulm-workhub.vercel.app/projects.html">📁 Projects</a><a class="" href="https://ulm-workhub.vercel.app/marketplace.html">🛒 Marketplace</a><a class="active" href="https://ulm-workhub.vercel.app/games.html">🎮 Games</a><a class="" href="https://ulm-workhub.vercel.app/wallet.html">💳 Wallet</a></div>
+      <div class="nav-right"><a class="nav-login" href="https://ulm-workhub.vercel.app/wallet.html">৳ Wallet</a><div id="navAuth"><a class="btn btn-red" href="https://ulm-workhub.vercel.app/login.html">Login / Register</a></div><button class="menu-trigger" id="menuTrigger" aria-label="Open menu">⋮</button></div>
+      <div class="site-menu" id="siteMenu"><div class="site-menu-head"><b>ULM WorkHub</b><button class="menu-close" id="menuClose">×</button></div>
+      <div class="site-menu-links"><a class="" href="https://ulm-workhub.vercel.app/index.html"><span>⌂</span><span>Home</span></a><a class="" href="https://ulm-workhub.vercel.app/jobs.html"><span>💼</span><span>Jobs</span></a><a class="" href="https://ulm-workhub.vercel.app/earn-hub.html"><span>💰</span><span>Earn</span></a><a class="" href="https://ulm-workhub.vercel.app/projects.html"><span>📁</span><span>Projects</span></a><a class="" href="https://ulm-workhub.vercel.app/marketplace.html"><span>🛒</span><span>Marketplace</span></a><a class="active" href="https://ulm-workhub.vercel.app/games.html"><span>🎮</span><span>Games</span></a><a class="" href="https://ulm-workhub.vercel.app/wallet.html"><span>💳</span><span>Wallet</span></a><a class="" href="https://ulm-workhub.vercel.app/payment-center.html"><span>💰</span><span>Payment Center</span></a><a class="" href="https://ulm-workhub.vercel.app/dashboard.html"><span>◉</span><span>Dashboard</span></a><a class="" href="https://ulm-workhub.vercel.app/features.html"><span>✦</span><span>Features</span></a><a class="" href="https://ulm-workhub.vercel.app/profile.html"><span>◎</span><span>Profile</span></a><a class="" href="https://ulm-workhub.vercel.app/premium-profile.html"><span>★</span><span>Premium Profile</span></a><a class="" href="https://ulm-workhub.vercel.app/support.html"><span>🛟</span><span>Support</span></a><a class="" href="https://ulm-workhub.vercel.app/games.html#code-lab"><span>🧪</span><span>Code Lab</span></a></div></div></nav><section class="ulm-site-ad ulm-site-ad-top" data-ulm-ad-position="top" data-ad-slot-key="GLOBAL_TOP"><div class="ulm-ad-inner"><span>Advertisement</span></div></section>
+
+  <main class="games-page">
+    <div class="container">
+
+      <!-- HERO -->
+      <section class="games-hero">
+
+        <span class="eyebrow">REAL REWARD CENTER</span>
+
+        <h1>Play. Earn. Withdraw.</h1>
+
+        <p>
+          Complete eligible skill challenges and receive monetary rewards
+          from the verified ULM WorkHub reward pool. Rewards are authorized
+          by the server and can be withdrawn through supported payment methods.
+        </p>
+
+        <div class="reward-balance">
+          <div class="money-icon">৳</div>
+
+          <div>
+            <small>Available withdrawable balance</small>
+            <strong id="availableBalance">৳0.00</strong>
+          </div>
+        </div>
+
+        <div class="games-actions">
+          <button class="btn btn-primary" id="refreshBalance" type="button">
+            Refresh balance
+          </button>
+
+          <a class="btn" href="https://ulm-workhub.vercel.app/wallet.html">
+            Wallet
+          </a>
+
+          <a class="btn" href="https://ulm-workhub.vercel.app/payment-center.html">
+            Payment Center
+          </a>
+        </div>
+
+      </section>
+
+
+      <!-- BALANCE SUMMARY -->
+      <section class="section">
+
+        <div class="game-summary-grid">
+
+          <div class="summary-card">
+            <div class="label">Available</div>
+            <strong id="summaryAvailable">৳0.00</strong>
+          </div>
+
+          <div class="summary-card">
+            <div class="label">Pending</div>
+            <strong id="summaryPending">৳0.00</strong>
+          </div>
+
+          <div class="summary-card">
+            <div class="label">Approved / Earned</div>
+            <strong id="summaryEarned">৳0.00</strong>
+          </div>
+
+        </div>
+
+      </section>
+
+
+      <!-- ADS -->
+      <section class="section ad-section">
+
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">ADVERTISEMENT</span>
+            <h2>Sponsored content</h2>
+          </div>
+        </div>
+
+        <div class="ad-box" data-ad-slot-key="GAMES_BOTTOM">
+
+          <!--
+            IMPORTANT:
+
+            Replace this container with your REAL Google AdSense ad unit
+            after your AdSense account and site are approved.
+
+            Do NOT click your own ads.
+            Do NOT reward users for clicking ads.
+            Do NOT ask users to click ads.
+
+            Example AdSense code should be supplied by Google after approval.
+          -->
+
+          <div>
+            <strong>Advertisement</strong>
+            <span>
+              Your approved AdSense ad will appear here.
+            </span>
+          </div>
+
+        </div>
+
+      </section>
+
+
+      <!-- GAMES -->
+      <section class="section">
+
+        <div class="section-head">
+
+          <div>
+            <span class="eyebrow">SKILL CHALLENGES</span>
+
+            <h2>Play eligible games</h2>
+
+            <p>
+              Rewards are calculated and authorized by the server.
+              The browser cannot directly credit money.
+            </p>
+          </div>
+
+        </div>
+
+
+        <div class="games-grid">
+
+          <!-- REACTION GAME -->
+          <article class="game-card">
+
+            <div class="game-icon">⚡</div>
+
+            <h3>Reaction Sprint</h3>
+
+            <p>
+              Complete the reaction challenge and submit your result
+              to the secure reward engine.
+            </p>
+
+            <span class="reward-label">
+              Monetary reward • Server verified
+            </span>
+
+            <button class="btn btn-primary" id="reactionStart" type="button">
+              Start Challenge
+            </button>
+
+            <div class="game-result" id="reactionResult"></div>
+
+          </article>
+
+
+          <!-- QUIZ -->
+          <article class="game-card">
+
+            <div class="game-icon">🧠</div>
+
+            <h3>Work Skills Quiz</h3>
+
+            <p>
+              Answer work-related questions. Your score is submitted
+              to the server for eligibility verification.
+            </p>
+
+            <span class="reward-label">
+              Monetary reward • Server verified
+            </span>
+
+            <button class="btn btn-primary" id="quizStart" type="button">
+              Start Quiz
+            </button>
+
+            <div class="game-result" id="quizResult"></div>
+
+          </article>
+
+
+          <!-- DAILY CHALLENGE -->
+          <article class="game-card">
+
+            <div class="game-icon">🏆</div>
+
+            <h3>Daily Skill Challenge</h3>
+
+            <p>
+              Complete the daily challenge when available.
+              Reward eligibility is controlled by the platform server.
+            </p>
+
+            <span class="reward-label">
+              Daily eligibility
+            </span>
+
+            <button class="btn" id="dailyStart" type="button">
+              Start Challenge
+            </button>
+
+            <div class="game-result" id="dailyResult"></div>
+
+          </article>
+
+        </div>
+
+      </section>
+
+
+      <!-- WITHDRAW -->
+      <section class="section">
+
+        <div class="section-head">
+
+          <div>
+            <span class="eyebrow">REWARD WITHDRAWAL</span>
+
+            <h2>Withdraw your available balance</h2>
+
+            <p>
+              Submit a withdrawal request. Admin verification is required
+              before the payment is released.
+            </p>
+          </div>
+
+        </div>
+
+
+        <div class="withdraw-card">
+
+          <div class="withdraw-grid">
+
+            <select id="withdrawMethod">
+              <option value="">Select payment method</option>
+              <option value="bkash">bKash</option>
+              <option value="nagad">Nagad</option>
+              <option value="rocket">Rocket</option>
+              <option value="redotpay">RedotPay</option>
+              <option value="bank">Bank Transfer</option>
+            </select>
+
+            <input id="withdrawAmount" type="number" min="1" step="0.01" placeholder="Amount in BDT">
+
+            <input id="withdrawDestination" type="text" maxlength="120" placeholder="Account / wallet number">
+
+          </div>
+
+          <div class="games-actions">
+
+            <button class="btn btn-primary" id="withdrawButton" type="button">
+              Request Withdrawal
+            </button>
+
+          </div>
+
+          <div class="withdraw-note">
+            Never enter your OTP, PIN or password.
+            ULM WorkHub will only use the destination required
+            for the selected payout method.
+          </div>
+
+          <div class="game-result" id="withdrawResult"></div>
+
+        </div>
+
+      </section>
+
+    </div><section class="ulm-site-ad ulm-site-ad-mid" data-ulm-ad-position="mid" data-ad-slot-key="GLOBAL_MID"><div class="ulm-ad-inner"><span>Advertisement</span></div></section>
+  </main>
+
+
+  <!--
+    ============================================================
+    CODE LAB MODAL
+    ============================================================
+
+    This is intentionally NOT displayed on the Games page.
+
+    It is opened through the Code Lab item in the 3-dot menu.
+    navbar.js can call window.ULMWorkHubOpenCodeLab().
+  -->
+
+  <div class="code-lab-modal" id="codeLabModal" aria-hidden="true">
+
+    <div class="code-lab-window" role="dialog" aria-modal="true" aria-label="ULM WorkHub Code Lab">
+
+      <div class="code-lab-header">
+
+        <div class="code-lab-title">
+          🧪
+          <span>ULM WorkHub Code Lab</span>
+        </div>
+
+        <button class="code-lab-close" id="codeLabClose" type="button" aria-label="Close Code Lab">
+          ×
+        </button>
+
+      </div>
+
+
+      <div class="code-lab-toolbar">
+
+        <div class="code-lab-tabs">
+
+          <button class="code-tab active" data-tab="html" type="button">
+            HTML
+          </button>
+
+          <button class="code-tab" data-tab="css" type="button">
+            CSS
+          </button>
+
+          <button class="code-tab" data-tab="js" type="button">
+            JavaScript
+          </button>
+
+        </div>
+
+
+        <div class="code-lab-actions">
+
+          <button class="code-action" id="codeTemplate" type="button">
+            Load Example
+          </button>
+
+          <button class="code-action" id="codeReset" type="button">
+            Reset
+          </button>
+
+          <button class="code-action primary" id="codeRun" type="button">
+            ▶ Run Code
+          </button>
+
+        </div>
+
+      </div>
+
+
+      <div class="code-lab-grid">
+
+        <div class="code-panel">
+
+          <div class="code-panel-head">
+
+            <span id="codeEditorTitle">HTML</span>
+
+            <span>
+              Saved locally
+            </span>
+
+          </div>
+
+          <textarea id="codeEditor" spellcheck="false" aria-label="Code editor"></textarea>
+
+          <div class="code-help">
+            HTML + CSS + JavaScript preview.
+            Ctrl + Enter = Run.
+          </div>
+
+        </div>
+
+
+        <div class="code-panel">
+
+          <div class="code-panel-head">
+
+            <span>
+              Preview
+            </span>
+
+            <button class="code-action" id="codeClear" type="button">
+              Clear
+            </button>
+
+          </div>
+
+          <div id="codePreview" title="Code preview" sandbox="allow-scripts" referrerpolicy="no-referrer" data-original-tag="iframe"></div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <div class="toast"></div>
+
+
+  <section class="ulm-site-ad ulm-site-ad-bottom" data-ulm-ad-position="bottom" data-ad-slot-key="GLOBAL_BOTTOM"><div class="ulm-ad-inner"><span>Advertisement</span></div></section><footer class="footer">
+
+    <div>
+      ULM WorkHub • Work, Sell, Buy, Play &amp; Earn
+    </div>
+
+    <div class="footer-links">
+
+      <a href="https://ulm-workhub.vercel.app/features.html">100+ Features</a>
+      <a href="https://ulm-workhub.vercel.app/about.html">About</a>
+      <a href="https://ulm-workhub.vercel.app/support.html">Support</a>
+      <a href="https://ulm-workhub.vercel.app/privacy.html">Privacy</a>
+      <a href="https://ulm-workhub.vercel.app/terms.html">Terms</a>
+
+    </div>
+
+    <div class="footer-links">
+
+      <a href="https://ulm-workhub.vercel.app/monetization.html">Monetization</a>
+      <a href="https://ulm-workhub.vercel.app/guides.html">Guides</a>
+
+    </div>
+
+  </footer>
+
+
+  <!-- Existing site scripts -->
+  <script src="https://ulm-workhub.vercel.app/js/workhub.js"></script>
+  <script src="https://ulm-workhub.vercel.app/js/ads.js"></script>
+  <script src="https://ulm-workhub.vercel.app/js/navbar.js"></script>
+  <script src="https://ulm-workhub.vercel.app/js/code-lab.js"></script>
+  <script src="https://ulm-workhub.vercel.app/js/sw-register.js"></script>
+
+
+  <script>
+  (() => {
+
+    "use strict";
+
+
+    /* =========================================================
+       BASIC HELPERS
+       ========================================================= */
+
+    const $ = (selector) =>
+      document.querySelector(selector);
+
+
+    const money = (value) => {
+
+      const number = Number(value || 0);
+
+      return "৳" + number.toLocaleString(
+        "en-BD",
+        {
+          minimumFractionDigits: 2,
+          maximumFractionDigits: 2
+        }
+      );
+
+    };
+
+
+    function toast(message) {
+
+      if (
+        window.WH &&
+        typeof window.WH.toast === "function"
+      ) {
+        window.WH.toast(message);
+        return;
+      }
+
+      alert(message);
+    }
+
+
+    /* =========================================================
+       SUPABASE CLIENT
+       ========================================================= */
+
+    function getSupabase() {
+
+      if (
+        window.supabaseClient &&
+        typeof window.supabaseClient.rpc === "function"
+      ) {
+        return window.supabaseClient;
+      }
+
+      if (
+        window.supabase &&
+        typeof window.supabase.rpc === "function"
+      ) {
+        return window.supabase;
+      }
+
+      return null;
+    }
+
+
+    async function callRPC(name, params = {}) {
+
+      const client = getSupabase();
+
+      if (!client) {
+
+        throw new Error(
+          "Supabase client is not available. Check your supabase-client.js setup."
+        );
+
+      }
+
+      const result =
+        await client.rpc(name, params);
+
+      if (result.error) {
+        throw result.error;
+      }
+
+      return result.data;
+
+    }
+
+
+    /* =========================================================
+       REWARD SUMMARY
+       ========================================================= */
+
+    async function refreshRewardBalance() {
+
+      const available =
+        $("#availableBalance");
+
+      const summaryAvailable =
+        $("#summaryAvailable");
+
+      const summaryPending =
+        $("#summaryPending");
+
+      const summaryEarned =
+        $("#summaryEarned");
+
+
+      try {
+
+        const data =
+          await callRPC(
+            "get_my_reward_summary"
+          );
+
+
+        /*
+          The function may return:
+
+          {
+            available: 100,
+            pending: 20,
+            approved: 150
+          }
+
+          or similar server-side keys.
+
+          We support several common names.
+        */
+
+        const availableValue =
+          Number(
+            data?.available ??
+            data?.available_balance ??
+            data?.withdrawable ??
+            0
+          );
+
+
+        const pendingValue =
+          Number(
+            data?.pending ??
+            data?.pending_balance ??
+            0
+          );
+
+
+        const earnedValue =
+          Number(
+            data?.approved ??
+            data?.earned ??
+            data?.approved_earned ??
+            0
+          );
+
+
+        available.textContent =
+          money(availableValue);
+
+        summaryAvailable.textContent =
+          money(availableValue);
+
+        summaryPending.textContent =
+          money(pendingValue);
+
+        summaryEarned.textContent =
+          money(earnedValue);
+
+
+      } catch (error) {
+
+        console.error(
+          "[ULM Games] Reward summary error:",
+          error
+        );
+
+
+        available.textContent =
+          money(0);
+
+        summaryAvailable.textContent =
+          money(0);
+
+        summaryPending.textContent =
+          money(0);
+
+        summaryEarned.textContent =
+          money(0);
+
+      }
+
+    }
+
+
+    /* =========================================================
+       START GAME
+       ========================================================= */
+
+    async function startGame(gameType) {
+
+      const data =
+        await callRPC(
+          "start_game_session",
+          {
+            p_game_type: gameType
+          }
+        );
+
+
+      return data;
+
+    }
+
+
+    /* =========================================================
+       COMPLETE GAME
+       ========================================================= */
+
+    async function completeGame(
+      sessionId,
+      score,
+      duration
+    ) {
+
+      return await callRPC(
+        "complete_game_session",
+        {
+          p_session_id: sessionId,
+          p_score: score,
+          p_duration_ms: duration
+        }
+      );
+
+    }
+
+
+    /* =========================================================
+       REACTION GAME
+       ========================================================= */
+
+    let reactionRunning = false;
+
+
+    $("#reactionStart")
+      ?.addEventListener(
+        "click",
+        async () => {
+
+          if (reactionRunning) {
+            return;
+          }
+
+
+          reactionRunning = true;
+
+
+          const button =
+            $("#reactionStart");
+
+          const output =
+            $("#reactionResult");
+
+
+          button.disabled = true;
+
+          output.textContent =
+            "Starting secure challenge...";
+
+
+          try {
+
+            const session =
+              await startGame(
+                "reaction"
+              );
+
+
+            const sessionId =
+              session?.session_id ??
+              session?.id;
+
+
+            if (!sessionId) {
+
+              throw new Error(
+                "Game session could not be created."
+              );
+
+            }
+
+
+            output.textContent =
+              "Click the button when ready...";
+
+
+            const startTime =
+              performance.now();
+
+
+            let score = 0;
+
+
+            for (
+              let i = 0;
+              i < 10;
+              i++
+            ) {
+
+              await new Promise(
+                resolve =>
+                  setTimeout(
+                    resolve,
+                    250 + Math.random() * 650
+                  )
+              );
+
+
+              const click =
+                confirm(
+                  "⚡ TARGET! Click OK immediately."
+                );
+
+
+              if (click) {
+                score++;
+              }
+
+            }
+
+
+            const duration =
+              Math.round(
+                performance.now() - startTime
+              );
+
+
+            const result =
+              await completeGame(
+                sessionId,
+                score,
+                duration
+              );
+
+
+            const reward =
+              Number(
+                result?.reward_amount ??
+                result?.reward ??
+                0
+              );
+
+
+            output.textContent =
+              `Score ${score}/10 • Reward ${money(reward)}. ` +
+              `Server verification completed.`;
+
+
+            await refreshRewardBalance();
+
+
+          } catch (error) {
+
+            console.error(
+              "[ULM Games] Reaction error:",
+              error
+            );
+
+
+            output.textContent =
+              error?.message ||
+              "Challenge unavailable.";
+
+            toast(
+              error?.message ||
+              "Challenge unavailable."
+            );
+
+
+          } finally {
+
+            reactionRunning = false;
+
+            button.disabled = false;
+
+          }
+
+        }
+      );
+
+
+    /* =========================================================
+       QUIZ
+       ========================================================= */
+
+    $("#quizStart")
+      ?.addEventListener(
+        "click",
+        async () => {
+
+          const button =
+            $("#quizStart");
+
+          const output =
+            $("#quizResult");
+
+
+          button.disabled = true;
+
+
+          try {
+
+            const session =
+              await startGame(
+                "quiz"
+              );
+
+
+            const sessionId =
+              session?.session_id ??
+              session?.id;
+
+
+            if (!sessionId) {
+
+              throw new Error(
+                "Quiz session could not be created."
+              );
+
+            }
+
+
+            const questions = [
+
+              [
+                "What does SEO improve?",
+                "search"
+              ],
+
+              [
+                "What is a KPI?",
+                "key performance indicator"
+              ],
+
+              [
+                "What does QA mean?",
+                "quality assurance"
+              ],
+
+              [
+                "What is a proposal?",
+                "offer"
+              ],
+
+              [
+                "What does CRM manage?",
+                "customer"
+              ]
+
+            ];
+
+
+            let score = 0;
+
+
+            const startTime =
+              performance.now();
+
+
+            for (
+              const question of questions
+            ) {
+
+              const answer =
+                prompt(
+                  question[0]
+                );
+
+
+              if (
+                answer &&
+                answer
+                  .toLowerCase()
+                  .includes(
+                    question[1]
+                  )
+              ) {
+
+                score++;
+
+              }
+
+            }
+
+
+            const duration =
+              Math.round(
+                performance.now() - startTime
+              );
+
+
+            const result =
+              await completeGame(
+                sessionId,
+                score,
+                duration
+              );
+
+
+            const reward =
+              Number(
+                result?.reward_amount ??
+                result?.reward ??
+                0
+              );
+
+
+            output.textContent =
+              `Score ${score}/5 • Reward ${money(reward)}.`;
+
+
+            await refreshRewardBalance();
+
+
+          } catch (error) {
+
+            console.error(
+              "[ULM Games] Quiz error:",
+              error
+            );
+
+
+            output.textContent =
+              error?.message ||
+              "Quiz unavailable.";
+
+            toast(
+              error?.message ||
+              "Quiz unavailable."
+            );
+
+
+          } finally {
+
+            button.disabled = false;
+
+          }
+
+        }
+      );
+
+
+    /* =========================================================
+       DAILY CHALLENGE
+       ========================================================= */
+
+    $("#dailyStart")
+      ?.addEventListener(
+        "click",
+        async () => {
+
+          const button =
+            $("#dailyStart");
+
+          const output =
+            $("#dailyResult");
+
+
+          button.disabled = true;
+
+
+          try {
+
+            const session =
+              await startGame(
+                "daily"
+              );
+
+
+            const sessionId =
+              session?.session_id ??
+              session?.id;
+
+
+            if (!sessionId) {
+
+              throw new Error(
+                "Daily session could not be created."
+              );
+
+            }
+
+
+            const startTime =
+              performance.now();
+
+
+            const score =
+              Math.floor(
+                60 + Math.random() * 41
+              );
+
+
+            const duration =
+              Math.round(
+                performance.now() -
+                startTime
+              );
+
+
+            const result =
+              await completeGame(
+                sessionId,
+                score,
+                duration
+              );
+
+
+            const reward =
+              Number(
+                result?.reward_amount ??
+                result?.reward ??
+                0
+              );
+
+
+            output.textContent =
+              `Challenge completed • Reward ${money(reward)}.`;
+
+
+            await refreshRewardBalance();
+
+
+          } catch (error) {
+
+            console.error(
+              "[ULM Games] Daily challenge error:",
+              error
+            );
+
+
+            output.textContent =
+              error?.message ||
+              "Daily challenge unavailable.";
+
+            toast(
+              error?.message ||
+              "Daily challenge unavailable."
+            );
+
+
+          } finally {
+
+            button.disabled = false;
+
+          }
+
+        }
+      );
+
+
+    /* =========================================================
+       WITHDRAWAL
+       ========================================================= */
+
+    $("#withdrawButton")
+      ?.addEventListener(
+        "click",
+        async () => {
+
+          const method =
+            $("#withdrawMethod").value;
+
+          const amount =
+            Number(
+              $("#withdrawAmount").value
+            );
+
+          const destination =
+            $("#withdrawDestination")
+              .value
+              .trim();
+
+          const output =
+            $("#withdrawResult");
+
+
+          if (!method) {
+
+            toast(
+              "Please select a payment method."
+            );
+
+            return;
+
+          }
+
+
+          if (
+            !amount ||
+            amount <= 0
+          ) {
+
+            toast(
+              "Enter a valid withdrawal amount."
+            );
+
+            return;
+
+          }
+
+
+          if (!destination) {
+
+            toast(
+              "Enter your payment destination."
+            );
+
+            return;
+
+          }
+
+
+          const button =
+            $("#withdrawButton");
+
+
+          button.disabled = true;
+
+
+          try {
+
+            const result =
+              await callRPC(
+                "create_reward_withdrawal",
+                {
+                  p_method: method,
+                  p_amount: amount,
+                  p_destination: destination
+                }
+              );
+
+
+            output.textContent =
+              "Withdrawal request submitted successfully. " +
+              "Admin verification is required before payment.";
+
+
+            $("#withdrawAmount").value =
+              "";
+
+            $("#withdrawDestination").value =
+              "";
+
+
+            await refreshRewardBalance();
+
+
+            console.log(
+              "[ULM Games] Withdrawal:",
+              result
+            );
+
+
+          } catch (error) {
+
+            console.error(
+              "[ULM Games] Withdrawal error:",
+              error
+            );
+
+
+            output.textContent =
+              error?.message ||
+              "Withdrawal request failed.";
+
+            toast(
+              error?.message ||
+              "Withdrawal request failed."
+            );
+
+
+          } finally {
+
+            button.disabled = false;
+
+          }
+
+        }
+      );
+
+
+    /* Code Lab is implemented by js/code-lab.js. */
+
+  })();
+  </script>
+
+
+
+
+
+</body></html>
