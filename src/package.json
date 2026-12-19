@@ -1,0 +1,22 @@
+{
+  "name": "ulm-workhub",
+  "version": "2.1.0",
+  "private": true,
+  "description": "ULM WorkHub production marketplace, payments, wallet and income platform",
+  "scripts": {
+    "dev": "node dev-server.js",
+    "start": "node dev-server.js",
+    "format": "prettier --write .",
+    "check": "node --check dev-server.js"
+  },
+  "devDependencies": {
+    "prettier": "^3.9.6",
+    "serve": "^14.2.4",
+    "supabase": "^2.111.0"
+  },
+  "dependencies": {
+    "@supabase/ssr": "^0.12.4",
+    "@supabase/supabase-js": "^2.112.2",
+    "stripe": "^22.3.2"
+  }
+}
