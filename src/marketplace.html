@@ -1,0 +1,102 @@
+<!DOCTYPE html><html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><style rel="stylesheet" type="text/css">@charset "utf-8";
+
+.market { max-width: 1320px; margin: auto; padding: 22px; }
+
+.hero2 { padding: 34px 0px 20px; }
+
+.hero2 h1 { font-size: clamp(34px, 5vw, 62px); margin: 7px 0px; }
+
+.muted2 { color: rgb(149, 163, 181); }
+
+.searchbar { display: flex; gap: 10px; margin: 22px 0px; }
+
+.searchbar input { flex: 1 1 0%; padding: 16px 18px; border-radius: 13px; border: 1px solid rgb(39, 50, 65); background: rgb(11, 17, 24); color: rgb(255, 255, 255); font-size: 15px; }
+
+.searchbar button, .sellbtn { border: 0px; border-radius: 11px; padding: 13px 18px; font-weight: 800; cursor: pointer; background: rgb(25, 201, 154); color: rgb(6, 17, 13); }
+
+.catgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 10px; }
+
+.cat { display: block; padding: 14px; border: 1px solid rgb(32, 44, 57); border-radius: 13px; background: rgb(15, 21, 29); color: inherit; text-decoration: none; }
+
+.cat:hover { border-color: rgb(25, 201, 154); }
+
+.cat b { display: block; }
+
+.cat small { color: rgb(135, 149, 167); }
+
+.toolbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 25px 0px 13px; flex-wrap: wrap; }
+
+.toolbar select { padding: 10px; border-radius: 10px; background: rgb(11, 17, 24); color: rgb(255, 255, 255); border: 1px solid rgb(39, 50, 65); }
+
+.listinggrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(245px, 1fr)); gap: 15px; }
+
+.listing { background: rgb(16, 23, 32); border: 1px solid rgb(32, 44, 57); border-radius: 15px; overflow: hidden; }
+
+.visual { height: 145px; display: grid; place-items: center; font-size: 42px; background: linear-gradient(135deg, rgb(23, 38, 42), rgb(17, 22, 29)); }
+
+.lb { padding: 15px; }
+
+.seller { font-size: 12px; color: rgb(170, 181, 195); }
+
+.lb h3 { font-size: 15px; line-height: 1.4; margin: 10px 0px; }
+
+.rating { font-size: 12px; color: rgb(159, 176, 194); }
+
+.price { display: flex; justify-content: space-between; align-items: center; margin: 13px 0px; }
+
+.price strong { font-size: 20px; }
+
+.pill { font-size: 10px; color: rgb(100, 230, 194); background: rgba(25, 201, 154, 0.1); padding: 5px 7px; border-radius: 99px; }
+
+.buybtn { width: 100%; border: 0px; border-radius: 11px; padding: 12px; background: rgb(25, 201, 154); color: rgb(6, 17, 13); font-weight: 900; cursor: pointer; }
+
+.sellerpanel { margin: 30px 0px; padding: 22px; border: 1px solid rgb(32, 44, 57); background: rgb(16, 23, 32); border-radius: 15px; display: flex; justify-content: space-between; align-items: center; gap: 15px; }
+
+.status { color: rgb(169, 182, 197); font-size: 13px; }
+
+.empty { padding: 30px; border: 1px dashed rgb(48, 64, 80); border-radius: 15px; color: rgb(154, 168, 184); }
+
+@media (max-width: 620px) {
+  .searchbar { flex-direction: column; }
+  .sellerpanel { display: block; }
+  .sellbtn { display: inline-block; margin-top: 10px; }
+}</style><style rel="stylesheet" type="text/css">@charset "utf-8";
+
+.ulm-site-ad { width: 100%; box-sizing: border-box; margin: 18px auto; display: block; }
+
+.ulm-ad-inner { width: min(1100px, 100% - 28px); min-height: 90px; margin: auto; border: 1px solid rgba(148, 163, 184, 0.14); border-radius: 14px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+
+.ulm-ad-inner > span { font: 12px / 1.4 Arial, sans-serif; color: rgb(148, 163, 184); }
+
+.ulm-site-ad-top { margin-top: 8px; }
+
+.ulm-site-ad-bottom { margin-bottom: 8px; }
+
+.ads-consent { position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 99999; background: rgb(17, 24, 39); color: rgb(255, 255, 255); border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 16px; padding: 16px; display: flex; justify-content: space-between; gap: 16px; align-items: center; box-shadow: rgba(0, 0, 0, 0.35) 0px 20px 60px; }
+
+.ads-consent p { margin: 6px 0px 0px; color: rgb(203, 213, 225); font-size: 13px; }
+
+.ads-consent-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+.ads-consent button { border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 9px; padding: 9px 12px; cursor: pointer; background: rgb(31, 41, 55); color: rgb(255, 255, 255); }
+
+.ads-consent .btn-primary { background: rgb(20, 184, 166); }
+
+@media (max-width: 700px) {
+  .ads-consent { flex-direction: column; align-items: stretch; }
+  .ads-consent-actions button { width: 100%; }
+}</style><meta name="viewport" content="width=device-width,initial-scale=1"><title>Marketplace | ULM WorkHub</title><meta name="description" content="ULM WorkHub services and digital marketplace."><link rel="stylesheet" href="https://ulm-workhub.vercel.app/css/workhub.css"><script src="https://ulm-workhub.vercel.app/js/auth.js"></script></head><body><nav class="nav" data-site-nav="" data-ready="1"><a class="logo" href="https://ulm-workhub.vercel.app/index.html">ULM<span>WORK</span>HUB</a>
+      <div class="desktop-nav"><a class="" href="https://ulm-workhub.vercel.app/index.html">⌂ Home</a><a class="" href="https://ulm-workhub.vercel.app/jobs.html">💼 Jobs</a><a class="" href="https://ulm-workhub.vercel.app/earn-hub.html">💰 Earn</a><a class="" href="https://ulm-workhub.vercel.app/projects.html">📁 Projects</a><a class="active" href="https://ulm-workhub.vercel.app/marketplace.html">🛒 Marketplace</a><a class="" href="https://ulm-workhub.vercel.app/games.html">🎮 Games</a><a class="" href="https://ulm-workhub.vercel.app/wallet.html">💳 Wallet</a></div>
+      <div class="nav-right"><a class="nav-login" href="https://ulm-workhub.vercel.app/wallet.html">৳ Wallet</a><div id="navAuth"><a class="btn btn-red" href="https://ulm-workhub.vercel.app/login.html">Login / Register</a></div><button class="menu-trigger" id="menuTrigger" aria-label="Open menu">⋮</button></div>
+      <div class="site-menu" id="siteMenu"><div class="site-menu-head"><b>ULM WorkHub</b><button class="menu-close" id="menuClose">×</button></div>
+      <div class="site-menu-links"><a class="" href="https://ulm-workhub.vercel.app/index.html"><span>⌂</span><span>Home</span></a><a class="" href="https://ulm-workhub.vercel.app/jobs.html"><span>💼</span><span>Jobs</span></a><a class="" href="https://ulm-workhub.vercel.app/earn-hub.html"><span>💰</span><span>Earn</span></a><a class="" href="https://ulm-workhub.vercel.app/projects.html"><span>📁</span><span>Projects</span></a><a class="active" href="https://ulm-workhub.vercel.app/marketplace.html"><span>🛒</span><span>Marketplace</span></a><a class="" href="https://ulm-workhub.vercel.app/games.html"><span>🎮</span><span>Games</span></a><a class="" href="https://ulm-workhub.vercel.app/wallet.html"><span>💳</span><span>Wallet</span></a><a class="" href="https://ulm-workhub.vercel.app/payment-center.html"><span>💰</span><span>Payment Center</span></a><a class="" href="https://ulm-workhub.vercel.app/dashboard.html"><span>◉</span><span>Dashboard</span></a><a class="" href="https://ulm-workhub.vercel.app/features.html"><span>✦</span><span>Features</span></a><a class="" href="https://ulm-workhub.vercel.app/profile.html"><span>◎</span><span>Profile</span></a><a class="" href="https://ulm-workhub.vercel.app/premium-profile.html"><span>★</span><span>Premium Profile</span></a><a class="" href="https://ulm-workhub.vercel.app/support.html"><span>🛟</span><span>Support</span></a><a class="" href="https://ulm-workhub.vercel.app/games.html#code-lab"><span>🧪</span><span>Code Lab</span></a></div></div></nav><section class="ulm-site-ad ulm-site-ad-top" data-ulm-ad-position="top" data-ad-slot-key="GLOBAL_TOP"><div class="ulm-ad-inner"><span>Advertisement</span></div></section><main class="market"><section class="hero2"><span class="eyebrow">ULM WORKHUB MARKETPLACE</span><h1>Find it. Buy it. <span style="color:#19c99a">Sell it.</span></h1><p class="muted2">Real marketplace listings connected to your Supabase database. Services and original digital products only.</p><div class="searchbar"><input id="q" placeholder="Search services, products, skills or sellers..."><button id="searchBtn">Search</button></div></section><section class="ulm-site-ad ulm-site-ad-mid" data-ulm-ad-position="mid" data-ad-slot-key="GLOBAL_MID"><div class="ulm-ad-inner"><span>Advertisement</span></div></section><section><h2>Explore categories</h2><div class="catgrid" id="cats"><a class="cat" href="https://ulm-workhub.vercel.app/marketplace.html?cat=Graphics%20%26%20Design"><b>🎨 Graphics &amp; Design</b><small>Browse verified listings</small></a><a class="cat" href="https://ulm-workhub.vercel.app/marketplace.html?cat=Programming%20%26%20Tech"><b>💻 Programming &amp; Tech</b><small>Browse verified listings</small></a><a class="cat" href="https://ulm-workhub.vercel.app/marketplace.html?cat=Digital%20Marketing"><b>📣 Digital Marketing</b><small>Browse verified listings</small></a><a class="cat" href="https://ulm-workhub.vercel.app/marketplace.html?cat=Video%20%26%20Animation"><b>🎬 Video &amp; Animation</b><small>Browse verified listings</small></a><a class="cat" href="https://ulm-workhub.vercel.app/marketplace.html?cat=Writing%20%26%20Translation"><b>✍️ Writing &amp; Translation</b><small>Browse verified listings</small></a><a class="cat" href="https://ulm-workhub.vercel.app/marketplace.html?cat=Music%20%26%20Audio"><b>🎧 Music &amp; Audio</b><small>Browse verified listings</small></a><a class="cat" href="https://ulm-workhub.vercel.app/marketplace.html?cat=Business"><b>💼 Business</b><small>Browse verified listings</small></a><a class="cat" href="https://ulm-workhub.vercel.app/marketplace.html?cat=Finance"><b>💰 Finance</b><small>Browse verified listings</small></a><a class="cat" href="https://ulm-workhub.vercel.app/marketplace.html?cat=AI%20Services"><b>🤖 AI Services</b><small>Browse verified listings</small></a><a class="cat" href="https://ulm-workhub.vercel.app/marketplace.html?cat=Personal%20Growth"><b>🌱 Personal Growth</b><small>Browse verified listings</small></a><a class="cat" href="https://ulm-workhub.vercel.app/marketplace.html?cat=Consulting"><b>🧠 Consulting</b><small>Browse verified listings</small></a><a class="cat" href="https://ulm-workhub.vercel.app/marketplace.html?cat=Data"><b>📊 Data</b><small>Browse verified listings</small></a><a class="cat" href="https://ulm-workhub.vercel.app/marketplace.html?cat=Photography"><b>📷 Photography</b><small>Browse verified listings</small></a><a class="cat" href="https://ulm-workhub.vercel.app/marketplace.html?cat=Education"><b>🎓 Education</b><small>Browse verified listings</small></a><a class="cat" href="https://ulm-workhub.vercel.app/marketplace.html?cat=Architecture"><b>🏗️ Architecture</b><small>Browse verified listings</small></a><a class="cat" href="https://ulm-workhub.vercel.app/marketplace.html?cat=Web3"><b>🌐 Web3</b><small>Browse verified listings</small></a><a class="cat" href="https://ulm-workhub.vercel.app/marketplace.html?cat=Gaming"><b>🎮 Gaming</b><small>Browse verified listings</small></a><a class="cat" href="https://ulm-workhub.vercel.app/marketplace.html?cat=Ecommerce"><b>🛒 Ecommerce</b><small>Browse verified listings</small></a><a class="cat" href="https://ulm-workhub.vercel.app/marketplace.html?cat=Legal"><b>⚖️ Legal</b><small>Browse verified listings</small></a><a class="cat" href="https://ulm-workhub.vercel.app/marketplace.html?cat=Lifestyle"><b>✨ Lifestyle</b><small>Browse verified listings</small></a></div></section><div class="ad-slot" data-ad-slot="MARKETPLACE_TOP"><div class="ulm-ad-inner"><span>Advertisement</span></div></div><div class="toolbar"><b id="count">1 published listing</b><select id="sort"><option value="new">Newest</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select></div><section id="listings" class="listinggrid"><article class="listing"><div class="visual">🎨</div><div class="lb"><div class="seller">👤 Seller <span class="pill">Graphics &amp; Design</span></div><h3>Logo Design Service</h3><div class="rating">Delivery: 3 days</div><div class="price"><span>Starting at</span><strong>৳99.98</strong></div><button class="buybtn">View &amp; Buy</button></div></article></section><div class="ad-slot" data-ad-slot="MARKETPLACE_BOTTOM"><div class="ulm-ad-inner"><span>Advertisement</span></div></div><section class="sellerpanel"><div><span class="eyebrow">SELL ON ULM WORKHUB</span><h2>Create your store</h2><p class="muted2">Create a listing, submit it for review, and receive 80% of completed order value in your wallet.</p></div><a class="sellbtn" href="https://ulm-workhub.vercel.app/seller.html">＋ Create Listing</a></section></main><div class="quick-links"><a href="https://ulm-workhub.vercel.app/payment-center.html">💳 Payment Center</a><a href="https://ulm-workhub.vercel.app/support.html">🛟 Support Center</a><a href="https://ulm-workhub.vercel.app/games.html#code-lab">🧪 Code Lab</a></div><section class="ulm-site-ad ulm-site-ad-bottom" data-ulm-ad-position="bottom" data-ad-slot-key="GLOBAL_BOTTOM"><div class="ulm-ad-inner"><span>Advertisement</span></div></section><footer class="footer"><div>ULM WorkHub Marketplace</div><div class="footer-links"><a href="https://ulm-workhub.vercel.app/monetization.html">Monetization</a><a href="https://ulm-workhub.vercel.app/guides.html">Guides</a></div></footer><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="https://ulm-workhub.vercel.app/js/config.js"></script><script src="https://ulm-workhub.vercel.app/js/supabase-config.js"></script><script src="https://ulm-workhub.vercel.app/js/supabase-client.js"></script><script src="https://ulm-workhub.vercel.app/js/workhub.js"></script><script src="https://ulm-workhub.vercel.app/js/navbar.js"></script><script src="https://ulm-workhub.vercel.app/js/ads.js"></script><script src="https://ulm-workhub.vercel.app/js/marketplace.js"></script><script>
+const cats=['Graphics & Design','Programming & Tech','Digital Marketing','Video & Animation','Writing & Translation','Music & Audio','Business','Finance','AI Services','Personal Growth','Consulting','Data','Photography','Education','Architecture','Web3','Gaming','Ecommerce','Legal','Lifestyle'];
+const icons=['🎨','💻','📣','🎬','✍️','🎧','💼','💰','🤖','🌱','🧠','📊','📷','🎓','🏗️','🌐','🎮','🛒','⚖️','✨'];
+document.getElementById('cats').innerHTML=cats.map((c,i)=>`<a class="cat" href="?cat=${encodeURIComponent(c)}"><b>${icons[i]} ${c}</b><small>Browse verified listings</small></a>`).join('');
+async function render(){const q=document.getElementById('q').value.trim();const cat=new URLSearchParams(location.search).get('cat')||'';const box=document.getElementById('listings');box.innerHTML='<div class="empty">Loading real marketplace listings...</div>';try{let a=await ULMMarketplace.loadPublishedListings({search:q,category:cat});const s=document.getElementById('sort').value;if(s==='low')a.sort((x,y)=>x.price-y.price);if(s==='high')a.sort((x,y)=>y.price-x.price);document.getElementById('count').textContent=`${a.length} published listing${a.length===1?'':'s'}`;box.innerHTML=a.length?a.map(x=>`<article class="listing"><div class="visual">${icons[cats.indexOf(x.category)]||'🛍️'}</div><div class="lb"><div class="seller">👤 Seller <span class="pill">${x.category}</span></div><h3>${escapeHtml(x.title)}</h3><div class="rating">Delivery: ${x.delivery_days} day${x.delivery_days===1?'':'s'}</div><div class="price"><span>Starting at</span><strong>৳${Number(x.price).toLocaleString()}</strong></div><button class="buybtn" onclick="buy('${x.id}')">View & Buy</button></div></article>`).join(''):'<div class="empty">No published listings match your search. Sellers can create the first one.</div>';}catch(e){box.innerHTML=`<div class="empty">Could not load marketplace: ${escapeHtml(e.message||String(e))}</div>`}}
+function escapeHtml(v){return String(v||'').replace(/[&<>'"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]));}
+async function buy(id){try{await ULMMarketplace.createOrder(id)}catch(e){alert(e.message||String(e))}}
+document.getElementById('searchBtn').onclick=render;document.getElementById('sort').onchange=render;document.getElementById('q').addEventListener('keydown',e=>{if(e.key==='Enter')render()});render();
+</script><script src="https://ulm-workhub.vercel.app/js/sw-register.js"></script>
+
+</body></html>
