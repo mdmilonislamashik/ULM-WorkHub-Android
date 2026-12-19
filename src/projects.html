@@ -1,0 +1,97 @@
+<!DOCTYPE html><html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><style rel="stylesheet" type="text/css">@charset "utf-8";
+
+.auth-page { min-height: 100vh; display: grid; place-items: center; padding: 24px; background: radial-gradient(circle at 50% 0px, rgb(21, 35, 31) 0px, transparent 45%); }
+
+.auth-card { width: min(440px, 100%); background: rgb(16, 23, 32); border: 1px solid rgba(255, 255, 255, 0.09); border-radius: 22px; padding: 30px; box-shadow: rgba(0, 0, 0, 0.35) 0px 25px 70px; }
+
+.brandx { display: block; text-align: center; text-decoration: none; color: rgb(255, 255, 255); font-size: 24px; font-weight: 900; letter-spacing: 0.04em; margin-bottom: 25px; }
+
+.brandx span { color: rgb(24, 200, 155); }
+
+.auth-card h1 { text-align: center; margin: 0px 0px 7px; font-size: 30px; }
+
+.sub { text-align: center; color: rgb(145, 160, 178); margin: 0px 0px 24px; }
+
+.field { margin: 13px 0px; }
+
+.field label { display: block; font-size: 12px; color: rgb(154, 168, 184); margin-bottom: 6px; }
+
+.field input { width: 100%; box-sizing: border-box; padding: 13px 14px; border-radius: 11px; background: rgb(11, 17, 24); border: 1px solid rgb(41, 53, 67); color: rgb(255, 255, 255); outline: none; }
+
+.field input:focus { border-color: rgb(24, 200, 155); }
+
+.primary, .google { width: 100%; padding: 13px; border-radius: 11px; cursor: pointer; font-weight: 900; }
+
+.primary { border: 0px; background: rgb(24, 200, 155); color: rgb(4, 19, 13); }
+
+.google { border: 1px solid rgb(52, 65, 80); background: rgb(255, 255, 255); color: rgb(17, 17, 17); display: flex; align-items: center; justify-content: center; gap: 10px; }
+
+.google:disabled, .primary:disabled { opacity: 0.65; cursor: wait; }
+
+.divider { display: flex; align-items: center; gap: 10px; color: rgb(111, 125, 141); font-size: 11px; margin: 20px 0px; }
+
+.divider::before, .divider::after { content: ""; height: 1px; background: rgb(41, 53, 67); flex: 1 1 0%; }
+
+.links { display: flex; justify-content: space-between; gap: 10px; margin-top: 16px; font-size: 13px; }
+
+.links a { color: rgb(97, 229, 192); text-decoration: none; }
+
+.msg { margin-top: 13px; padding: 10px; border-radius: 9px; background: rgb(12, 19, 26); color: rgb(174, 186, 202); font-size: 12px; }
+
+.security-note { text-align: center; color: rgb(126, 223, 196); font-size: 11px; margin-top: 13px; }
+
+.legal { text-align: center; color: rgb(111, 125, 141); font-size: 11px; margin-top: 20px; line-height: 1.6; }</style><style rel="stylesheet" type="text/css">@charset "utf-8";
+
+.ulm-site-ad { width: 100%; box-sizing: border-box; margin: 18px auto; display: block; }
+
+.ulm-ad-inner { width: min(1100px, 100% - 28px); min-height: 90px; margin: auto; border: 1px solid rgba(148, 163, 184, 0.14); border-radius: 14px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+
+.ulm-ad-inner > span { font: 12px / 1.4 Arial, sans-serif; color: rgb(148, 163, 184); }
+
+.ulm-site-ad-top { margin-top: 8px; }
+
+.ulm-site-ad-bottom { margin-bottom: 8px; }
+
+.ads-consent { position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 99999; background: rgb(17, 24, 39); color: rgb(255, 255, 255); border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 16px; padding: 16px; display: flex; justify-content: space-between; gap: 16px; align-items: center; box-shadow: rgba(0, 0, 0, 0.35) 0px 20px 60px; }
+
+.ads-consent p { margin: 6px 0px 0px; color: rgb(203, 213, 225); font-size: 13px; }
+
+.ads-consent-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+.ads-consent button { border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 9px; padding: 9px 12px; cursor: pointer; background: rgb(31, 41, 55); color: rgb(255, 255, 255); }
+
+.ads-consent .btn-primary { background: rgb(20, 184, 166); }
+
+@media (max-width: 700px) {
+  .ads-consent { flex-direction: column; align-items: stretch; }
+  .ads-consent-actions button { width: 100%; }
+}</style>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Login | ULM WorkHub</title>
+<link rel="stylesheet" href="https://ulm-workhub.vercel.app/css/workhub.css">
+
+</head>
+<body><section class="ulm-site-ad ulm-site-ad-top" data-ulm-ad-position="top" data-ad-slot-key="GLOBAL_TOP"><div class="ulm-ad-inner"><span>Advertisement</span></div></section><main class="auth-page"><section class="auth-card">
+<a class="brandx" href="https://ulm-workhub.vercel.app/index.html">ULM<span>WorkHub</span></a>
+<h1>Welcome back</h1><p class="sub">Sign in to your ULM WorkHub account</p>
+<form id="loginForm" novalidate="">
+<div class="field"><label for="email">Email address</label><input id="email" type="email" autocomplete="email" placeholder="you@example.com" required=""></div>
+<div class="field"><label for="password">Password</label><div class="password-wrap" style="position: relative; display: flex; align-items: center;"><input id="password" type="password" autocomplete="current-password" placeholder="Enter your password" required="" data-password-enhanced="1" style="padding-right: 48px;" data-strength-enhanced="1"><button type="button" class="password-toggle" aria-label="Show password" aria-pressed="false" style="position: absolute; right: 8px; top: 50%; transform: translateY(-50%); border: 0px; background: none; color: rgb(174, 186, 202); cursor: pointer; font-size: 18px; line-height: 1; padding: 7px; border-radius: 8px;">👁</button></div><div class="password-strength" aria-live="polite" data-score="0" style="margin-top: 7px; font-size: 11px; color: rgb(127, 139, 155);">Enter a password</div></div>
+<button class="primary" id="loginSubmit" type="submit">Login</button>
+</form>
+<div class="divider">OR</div>
+<button class="google" id="googleLoginBtn" type="button">Continue with Google</button>
+<div class="links"><a href="https://ulm-workhub.vercel.app/reset-password.html">Forgot your password?</a><a href="https://ulm-workhub.vercel.app/register.html">Create an account</a></div>
+<div id="authMessage" class="msg" role="status" aria-live="polite"></div>
+<div class="security-note">🔒 Secure sign-in • Your password is handled by Supabase Auth and is never stored in this page.</div><div class="legal">By continuing, you agree to the ULM WorkHub Terms and Privacy Policy.</div>
+</section><section class="ulm-site-ad ulm-site-ad-mid" data-ulm-ad-position="mid" data-ad-slot-key="GLOBAL_MID"><div class="ulm-ad-inner"><span>Advertisement</span></div></section></main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://ulm-workhub.vercel.app/js/config.js"></script>
+<script src="https://ulm-workhub.vercel.app/js/supabase-config.js"></script>
+<script src="https://ulm-workhub.vercel.app/js/supabase-client.js"></script>
+<script src="https://ulm-workhub.vercel.app/js/auth.js"></script>
+<script src="https://ulm-workhub.vercel.app/js/sw-register.js"></script>
+<script src="https://ulm-workhub.vercel.app/js/security-ui.js"></script>
+<script src="https://ulm-workhub.vercel.app/js/ads.js"></script>
+
+<section class="ulm-site-ad ulm-site-ad-bottom" data-ulm-ad-position="bottom" data-ad-slot-key="GLOBAL_BOTTOM"><div class="ulm-ad-inner"><span>Advertisement</span></div></section></body></html>
